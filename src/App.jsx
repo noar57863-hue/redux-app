@@ -9,13 +9,26 @@ export default function App() {
   const isDark = theme === 'dark';
 
   const appStyle = {
-    backgroundColor: isDark ? '#121212' : '#ffffff',
-    color: isDark ? '#f5f5f5' : '#111111',
+    background: isDark
+      ? 'linear-gradient(135deg, #11181c 0%, #182328 100%)'
+      : 'linear-gradient(135deg, #f2fbfb 0%, #fff6f4 100%)',
+    color: isDark ? '#e6f4f1' : '#2d3748',
     minHeight: '100vh',
-    padding: '24px',
+    padding: '36px 20px',
     direction: language === 'he' ? 'rtl' : 'ltr',
-    fontFamily: 'Arial, sans-serif',
-    transition: 'all 0.2s ease',
+    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+    transition: 'all 0.25s ease',
+  };
+
+  const previewCardStyle = {
+    backgroundColor: isDark ? '#1c2529' : '#ffffff',
+    border: isDark ? '1px solid #2d434a' : '1px solid #fce1dc',
+    borderRadius: '18px',
+    padding: '24px',
+    boxShadow: isDark
+      ? '0 8px 24px rgba(0, 0, 0, 0.35)'
+      : '0 8px 24px rgba(235, 140, 125, 0.1)',
+    transition: 'all 0.25s ease',
   };
 
   const handleSampleClick = () => {
@@ -42,17 +55,18 @@ export default function App() {
 
   return (
     <div style={appStyle}>
-      <div style={{ maxWidth: '650px', margin: '0 auto' }}>
+      <div style={{ maxWidth: '620px', margin: '0 auto' }}>
         <Settings />
 
-        <div
-          style={{
-            padding: '16px',
-            border: isDark ? '1px solid #444' : '1px solid #ccc',
-            borderRadius: '8px',
-          }}
-        >
-          <h2 style={{ fontSize: `${fontSize + 4}px` }}>
+        <div style={previewCardStyle}>
+          <h2
+            style={{
+              marginTop: 0,
+              marginBottom: '16px',
+              color: isDark ? '#ffb4a2' : '#d97b6c',
+              fontSize: `${fontSize + 6}px`,
+            }}
+          >
             {language === 'he' ? 'תצוגה מקדימה חיה' : 'Live Preview'}
           </h2>
 
